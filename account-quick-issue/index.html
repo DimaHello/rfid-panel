@@ -1956,6 +1956,7 @@
         let rfidChainMode = false;   // Whether we're in chain-binding mode
 
         function resetRfidModalUI() {
+            document.getElementById('rfid-confirm-btn').classList.toggle('hidden', quickIssueAccountId !== null);
             const bindingContent = document.getElementById('rfid-binding-content');
             const successOverlay = document.getElementById('rfid-success-overlay');
             bindingContent.classList.remove('hidden');
@@ -2191,6 +2192,7 @@
             document.getElementById('rfid-code-input').value = code;
             document.getElementById('rfid-code-input').classList.remove('border-red-500');
             document.getElementById('rfid-modal-error-msg').classList.add('hidden');
+            if (quickIssueAccountId !== null) document.getElementById('rfid-confirm-btn').click();
         });
 
         document.getElementById('rfid-code-input').addEventListener('keydown', (e) => {
@@ -2336,6 +2338,7 @@
             if (quickIssueAccountId !== null) {
                 const n = quickIssueSessionCount;
                 quickIssueAccountId = null;
+                document.getElementById('rfid-confirm-btn').classList.remove('hidden');
                 animateModalClose('rfid-modal', () => { renderAccounts(); if (n) showToast(currentLang === 'ru' ? 'Выдано браслетов: ' + n : 'Bracelets issued: ' + n, 'success'); });
                 return;
             }
