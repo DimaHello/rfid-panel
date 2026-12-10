@@ -3074,7 +3074,7 @@
             ];
             
             accounts = defaultAccounts;
-            parties = defaultParties;
+            parties = defaultParties.filter(party => party.type === 'event' || !party.birthdayKid);
             
             // Add default visit history for Егор & Алиса
             recordVisit("Егор");
