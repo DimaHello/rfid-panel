@@ -312,11 +312,11 @@
                         <!-- POS Token Indicator (Concept A) -->
                         <div id="pos-token-indicator" onclick="handleTokenIndicatorClick()" class="flex items-center gap-2.5 bg-gray-100 border border-gray-200 dark:bg-slate-800 dark:border-slate-700 px-3.5 py-1.5 rounded-full cursor-pointer group relative transition-all duration-300 select-none">
                             <div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs whitespace-nowrap py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity z-50 pointer-events-none shadow-lg">
-                                Доступно привязок с кассы (3 клика для теста)
+                                Available POS activations (3 clicks to test)
                             </div>
                             <div id="pos-token-dot" class="w-1.5 h-1.5 rounded-full bg-gray-400 shrink-0"></div>
                             <div class="flex items-baseline gap-1.5">
-                                <span id="pos-token-label" class="text-[10px] font-bold text-gray-500 uppercase tracking-widest hidden sm:inline leading-none translate-y-[-0.5px]">Активаций:</span>
+                                <span id="pos-token-label" class="text-[10px] font-bold text-gray-500 uppercase tracking-widest hidden sm:inline leading-none translate-y-[-0.5px]">Activations:</span>
                                 <span id="pos-token-count" class="text-[15px] font-black text-gray-500 tabular-nums leading-none">0</span>
                             </div>
                         </div>
@@ -1411,6 +1411,8 @@
             });
             document.documentElement.lang = currentLang;
             document.getElementById('rfid-generate-btn').title = currentLang === 'ru' ? 'Сгенерировать код' : 'Generate code';
+            document.getElementById('clear-bracelet-global-btn').title = currentLang === 'ru' ? 'Очистить браслет' : 'Clear bracelet';
+            document.getElementById('pos-token-label').textContent = currentLang === 'ru' ? 'Активаций:' : 'Activations:';
             document.title = translations[currentLang].title;
         }
 
@@ -2247,7 +2249,7 @@
                 parent.children.push({id: Date.now() + Math.random(), name: 'No name', dob: '', status: 'Браслет', rfid: code, uid: generateChildUID(), isTemp: true});
                 parent.expanded = true;
                 quickIssueSessionCount++;
-                showRfidSuccess('No name', () => { resetRfidModalUI(); input.value = ''; input.focus(); });
+                showRfidSuccess('No name', () => { resetRfidModalUI(); errorMsg.classList.add('hidden'); input.classList.remove('border-red-500'); input.value = ''; input.focus(); });
                 return;
             }
 
